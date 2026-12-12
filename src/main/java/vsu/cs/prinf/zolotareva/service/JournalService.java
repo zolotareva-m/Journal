@@ -29,7 +29,6 @@ public class JournalService {
         if (!groupRepo.delete(groupId)){
             throw new GroupNotFoundException(groupId);
         }
-        studentRepo.deleteByGroupId(groupId);
         return true;
     }
 
