@@ -7,8 +7,12 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface GroupRepository {
+
     Group create(Group group);
+
     boolean delete(UUID id);
+
     Optional<Group> getById(UUID id);
-    List<Group> list();
+
+    List<Group> getAll();
 }

@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/journal
+    username: journal
+    password: journal
+    driver-class-name: org.postgresql.Driver

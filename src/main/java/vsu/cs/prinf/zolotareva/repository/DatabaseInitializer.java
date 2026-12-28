@@ -1,13 +1,26 @@
 package vsu.cs.prinf.zolotareva.repository;
 
+import jakarta.annotation.PostConstruct;
+import org.springframework.stereotype.Component;
+
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+@Component
 public class DatabaseInitializer {
-    public static void initDB(DataSource dataSource) {
-        try (Connection connection = dataSource.getConnection(); Statement statement = connection.createStatement()) {
+
+    private final DataSource dataSource;
+
+    public DatabaseInitializer(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    @PostConstruct
+    public void initDB() {
+        try (Connection connection = dataSource.getConnection();
+             Statement statement = connection.createStatement()) {
 
             var groupSql = """
                     CREATE TABLE IF NOT EXISTS groups_table (
